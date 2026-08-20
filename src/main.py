@@ -1,7 +1,7 @@
 import argparse
 import logging
 
-from src.classifier import classify, extract_date
+from src.classifier import classify
 from src.db import get_connection, get_last_run, get_posts_since, insert_post, log_run
 from src.digest import print_digest
 from src.scraper import scrape_blog
@@ -10,12 +10,11 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 
 def run_scrape(conn):
-    posts = scrape_blog(max_pages=2)
+    posts = scrape_blog()
     new_count = 0
     for post in posts:
         classification = classify(post["title"], post["content"])
-        published_date = extract_date(post["raw_date"])
-        if insert_post(conn, post, classification, published_date):
+        if insert_post(conn, post, classification, post["published_date"]):
             new_count += 1
     log_run(conn, new_count)
     print(f"Scrape complete. {new_count} new posts found.")

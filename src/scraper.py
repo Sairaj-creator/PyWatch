@@ -1,5 +1,5 @@
 import logging
-import time
+from datetime import date
 from urllib.parse import urljoin
 
 import requests
@@ -18,46 +18,56 @@ def fetch_page(url):
 
 def get_post_links(soup, base_url):
     links = []
-    for h in soup.select("h3.post-title a, h2.post-title a"):
-        href = h.get("href")
-        if href:
-            links.append(urljoin(base_url, href))
+    for card in soup.select(".post-card"):
+        a = card.select_one("a.block")
+        if a and a.get("href"):
+            links.append(urljoin(base_url, a["href"]))
     return links
 
 
-def get_next_page(soup, base_url):
-    older = soup.select_one("a.blog-pager-older-link")
-    if not older or not older.get("href"):
+def _parse_iso_date(datetime_attr):
+    if not datetime_attr:
         return None
-    return urljoin(base_url, older["href"])
+    try:
+        return date.fromisoformat(datetime_attr[:10])
+    except ValueError:
+        return None
 
 
 def scrape_post(url):
     soup = fetch_page(url)
-    title = soup.select_one(".post-title")
-    date = soup.select_one(".date-header")
-    body = soup.select_one(".post-body")
+    article = soup.select_one("article.prose")
+    if article is None:
+        return {"url": url, "title": "", "published_date": None, "content": ""}
+
+    header = article.select_one("header")
+    title = ""
+    published_date = None
+    if header is not None:
+        h1 = header.select_one("h1")
+        title = h1.get_text(strip=True) if h1 else ""
+        time_el = header.select_one("time")
+        published_date = _parse_iso_date(time_el.get("datetime")) if time_el else None
+        header.decompose()
+
+    content = article.get_text(" ", strip=True)
+
     return {
         "url": url,
-        "title": title.get_text(strip=True) if title else "",
-        "raw_date": date.get_text(strip=True) if date else "",
-        "content": body.get_text(" ", strip=True) if body else "",
+        "title": title,
+        "published_date": published_date,
+        "content": content,
     }
 
 
 def scrape_blog(max_pages=3):
+    # The current blog.python.org template exposes no pagination — the
+    # homepage lists only its most recent posts, so there is nothing to page into.
     posts = []
-    url = BASE_URL
-    for _ in range(max_pages):
-        soup = fetch_page(url)
-        for link in get_post_links(soup, url):
-            try:
-                posts.append(scrape_post(link))
-            except requests.RequestException:
-                logger.warning("Failed to fetch post: %s", link, exc_info=True)
-            time.sleep(1)  # be polite
-        next_url = get_next_page(soup, url)
-        if not next_url:
-            break
-        url = next_url
+    soup = fetch_page(BASE_URL)
+    for link in get_post_links(soup, BASE_URL):
+        try:
+            posts.append(scrape_post(link))
+        except requests.RequestException:
+            logger.warning("Failed to fetch post: %s", link, exc_info=True)
     return posts

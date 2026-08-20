@@ -6,8 +6,10 @@ results in Postgres so you can pull a digest of what's new since your last check
 
 ## How it works
 
-1. **Scrape** (`src/scraper.py`) — fetches the blog listing, follows the "Older Posts" pager,
-   and pulls title/date/body for each post.
+1. **Scrape** (`src/scraper.py`) — fetches the blog homepage's post cards, then visits each
+   linked post page for its title, ISO `datetime`, and full body text. The current
+   blog.python.org template has no pagination, so this covers the most recent posts shown
+   on the homepage (currently ~8).
 2. **Classify** (`src/classifier.py`) — regex over the title + body extracts `Python X.Y(.Z)`
    version mentions and `CVE-YYYY-NNNNN` identifiers, and flags security keywords
    (security, vulnerability, exploit, patch/patched). Category priority: SECURITY > RELEASE > GENERAL.
@@ -92,6 +94,7 @@ pywatch/
 
 ## Notes / stretch ideas
 
-- Scraper is polite by design: 1s delay between post fetches, capped page depth (`max_pages`).
 - Not yet included: scheduled re-scraping (cron/sleep-loop container), Slack/email webhook for
   the digest, a small Flask/FastAPI `/digest` endpoint, and unit tests for `classifier.py`.
+- If blog.python.org's template changes again, the selectors to check first are in
+  `get_post_links` and `scrape_post` in `src/scraper.py`.

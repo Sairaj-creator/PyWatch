@@ -1,5 +1,5 @@
 import subprocess
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException, Query, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,7 +20,6 @@ app = FastAPI(title="PyWatch Dashboard API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -45,7 +44,7 @@ class PostOut(BaseModel):
     id: int
     title: str
     url: str
-    published_date: datetime
+    published_date: Optional[date] = None
     category: str
     versions: List[str]
     cves: List[str]
@@ -191,7 +190,7 @@ last_scrape_time = None
 
 def run_scrape_task():
     try:
-        subprocess.run(["python", "-m", "src.main"], check=True)
+        subprocess.run(["python", "-m", "src.main", "--scrape"], check=True)
     except Exception as e:
         print(f"Scrape task failed: {e}")
 

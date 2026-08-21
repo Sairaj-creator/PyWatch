@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import './App.css';
 import Header from './components/Header';
 import StatsStrip from './components/StatsStrip';
 import FilterBar from './components/FilterBar';
@@ -100,7 +101,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 selection:bg-sky-500/30">
+    <div className="min-h-screen bg-paper selection:bg-accent/20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
         <Header 
@@ -130,18 +131,18 @@ export default function App() {
           ) : (
             // Post Feed
             <div className="space-y-4">
-              {posts.map(post => (
-                <PostCard key={post.id} post={post} />
+              {posts.map((post, i) => (
+                <PostCard key={post.id} post={post} index={i} />
               ))}
-              
+
               {hasMore && (
                 <div className="pt-6 pb-12 flex justify-center">
                   <button
                     onClick={handleLoadMore}
                     disabled={loadingMore}
-                    className="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-medium rounded-lg transition-colors disabled:opacity-50"
+                    className="px-6 py-2.5 border border-rule text-ink-muted hover:border-accent hover:text-accent font-medium rounded-lg transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    {loadingMore ? 'Loading...' : 'Load More'}
+                    {loadingMore ? 'Loading…' : 'Load More'}
                   </button>
                 </div>
               )}

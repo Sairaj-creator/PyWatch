@@ -1,26 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f172a; /* slate-900 */
-  --color-surface: #1e293b; /* slate-800 */
-  --color-surface-overlay: #334155; /* slate-700 */
-  --color-border: #475569; /* slate-600 */
-  
-  --color-primary: #38bdf8; /* sky-400 */
-  --color-primary-hover: #0ea5e9; /* sky-500 */
-  
-  --color-success: #22c55e;
-  --color-danger: #ef4444;
+  /* "Bulletin" palette — a printed security-advisory surface, not a SaaS dashboard.
+     Light values are the default; dark values are re-declared below (own contrast pass,
+     not an inversion). Status colors (security/release) are reserved for meaning only. */
+  --color-paper: #f5f2ea;
+  --color-surface: #fbf9f2;
+  --color-ink: #1b1810;
+  --color-ink-muted: #6b6355;
+  --color-rule: #dedad0;
+  --color-accent: #1f5273;
+  --color-security: #a3291f;
+  --color-release: #1f6b46;
 
-  --font-sans: "Inter", "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #141210;
+    --color-surface: #1c1914;
+    --color-ink: #f3efe6;
+    --color-ink-muted: #a39b8a;
+    --color-rule: #332d24;
+    --color-accent: #6badd9;
+    --color-security: #e2685c;
+    --color-release: #4caf7d;
+  }
 }
 
 @layer base {
   body {
-    background-color: var(--color-background);
-    color: #f8fafc; /* slate-50 */
-    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+}
+
+/* One global kill-switch for every animation/transition in the app. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

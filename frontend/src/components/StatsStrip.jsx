@@ -5,49 +5,56 @@ export default function StatsStrip({ stats }) {
   const cards = [
     {
       label: 'Total Posts',
-      value: stats?.total_posts || 0,
-      icon: <FileText className="w-5 h-5 text-slate-400" />,
-      color: 'border-slate-600'
+      value: stats?.total_posts ?? '—',
+      icon: FileText,
+      rule: 'border-t-rule',
+      tone: 'text-ink-muted',
     },
     {
       label: 'Security Alerts',
-      value: stats?.security_alerts || 0,
-      icon: <ShieldAlert className="w-5 h-5 text-red-400" />,
-      color: 'border-red-500/30 bg-red-500/5'
+      value: stats?.security_alerts ?? '—',
+      icon: ShieldAlert,
+      rule: 'border-t-security',
+      tone: 'text-security',
     },
     {
       label: 'Releases',
-      value: stats?.releases || 0,
-      icon: <Rocket className="w-5 h-5 text-emerald-400" />,
-      color: 'border-emerald-500/30 bg-emerald-500/5'
+      value: stats?.releases ?? '—',
+      icon: Rocket,
+      rule: 'border-t-release',
+      tone: 'text-release',
     },
     {
       label: 'Latest Version',
       value: stats?.latest_version || 'N/A',
-      icon: <Hash className="w-5 h-5 text-sky-400" />,
-      color: 'border-sky-500/30 bg-sky-500/5',
-      isMonospace: true
-    }
+      icon: Hash,
+      rule: 'border-t-accent',
+      tone: 'text-accent',
+      mono: true,
+    },
   ];
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-6">
-      {cards.map((card, i) => (
-        <div 
-          key={i} 
-          className={`p-5 rounded-xl border bg-slate-800/50 shadow-sm backdrop-blur-sm flex items-center justify-between transition-all hover:bg-slate-800 ${card.color}`}
-        >
-          <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">{card.label}</p>
-            <p className={`text-2xl font-bold text-slate-100 ${card.isMonospace ? 'font-mono' : ''}`}>
-              {card.value}
-            </p>
+      {cards.map((card) => {
+        const Icon = card.icon;
+        return (
+          <div
+            key={card.label}
+            className={`p-5 rounded-lg border border-rule border-t-2 ${card.rule} bg-surface flex items-center justify-between`}
+          >
+            <div>
+              <p className="font-mono text-[11px] font-medium text-ink-muted uppercase tracking-widest mb-1.5">
+                {card.label}
+              </p>
+              <p className={`font-mono text-2xl font-semibold text-ink ${card.mono ? 'tracking-tight' : ''}`}>
+                {card.value}
+              </p>
+            </div>
+            <Icon className={`w-5 h-5 ${card.tone}`} aria-hidden="true" />
           </div>
-          <div className="p-3 bg-slate-900/50 rounded-lg">
-            {card.icon}
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

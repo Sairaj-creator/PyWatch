@@ -1,35 +1,31 @@
 import React from 'react';
-import { FileText, ShieldAlert, Rocket, Hash } from 'lucide-react';
+import { FileText, ShieldAlert, Rocket, GitBranch } from 'lucide-react';
 
 export default function StatsStrip({ stats }) {
   const cards = [
     {
-      label: 'Total Posts',
+      label: 'Total Advisories',
       value: stats?.total_posts ?? '—',
       icon: FileText,
-      rule: 'border-t-rule',
-      tone: 'text-ink-muted',
+      iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50',
     },
     {
-      label: 'Security Alerts',
+      label: 'Security CVEs',
       value: stats?.security_alerts ?? '—',
       icon: ShieldAlert,
-      rule: 'border-t-security',
-      tone: 'text-security',
+      iconBg: 'bg-red-50 text-red-600 dark:bg-red-950/60 dark:text-red-400 border border-red-100 dark:border-red-900/50',
     },
     {
-      label: 'Releases',
+      label: 'Python Releases',
       value: stats?.releases ?? '—',
       icon: Rocket,
-      rule: 'border-t-release',
-      tone: 'text-release',
+      iconBg: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50',
     },
     {
-      label: 'Latest Version',
+      label: 'Latest Stable',
       value: stats?.latest_version || 'N/A',
-      icon: Hash,
-      rule: 'border-t-accent',
-      tone: 'text-accent',
+      icon: GitBranch,
+      iconBg: 'bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400 border border-purple-100 dark:border-purple-900/50',
       mono: true,
     },
   ];
@@ -41,17 +37,19 @@ export default function StatsStrip({ stats }) {
         return (
           <div
             key={card.label}
-            className={`p-5 rounded-lg border border-rule border-t-2 ${card.rule} bg-surface flex items-center justify-between`}
+            className="p-5 rounded-xl border border-rule bg-surface shadow-xs hover:shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 flex items-center justify-between group"
           >
             <div>
-              <p className="font-mono text-[11px] font-medium text-ink-muted uppercase tracking-widest mb-1.5">
+              <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1">
                 {card.label}
               </p>
-              <p className={`font-mono text-2xl font-semibold text-ink ${card.mono ? 'tracking-tight' : ''}`}>
+              <p className={`text-2xl font-bold text-ink ${card.mono ? 'font-mono tracking-tight' : ''}`}>
                 {card.value}
               </p>
             </div>
-            <Icon className={`w-5 h-5 ${card.tone}`} aria-hidden="true" />
+            <div className={`p-3 rounded-xl ${card.iconBg} transition-transform group-hover:scale-105 duration-200`}>
+              <Icon className="w-5 h-5" aria-hidden="true" />
+            </div>
           </div>
         );
       })}

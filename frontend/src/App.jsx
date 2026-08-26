@@ -6,6 +6,7 @@ import FilterBar from './components/FilterBar';
 import PostCard from './components/PostCard';
 import { EmptyState, ErrorState, SkeletonCard } from './components/States';
 import { fetchStats, fetchPosts } from './api';
+import { Loader2 } from 'lucide-react';
 
 const PAGE_SIZE = 20;
 
@@ -101,7 +102,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-paper selection:bg-accent/20">
+    <div className="min-h-screen bg-paper selection:bg-blue-500/20 text-ink antialiased">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
         <Header 
@@ -138,11 +139,19 @@ export default function App() {
               {hasMore && (
                 <div className="pt-6 pb-12 flex justify-center">
                   <button
+                    type="button"
                     onClick={handleLoadMore}
                     disabled={loadingMore}
-                    className="px-6 py-2.5 border border-rule text-ink-muted hover:border-accent hover:text-accent font-medium rounded-lg transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-rule bg-surface hover:bg-surface-subtle text-ink font-semibold text-sm rounded-xl shadow-xs hover:shadow-sm hover:border-slate-300 dark:hover:border-slate-600 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    {loadingMore ? 'Loading…' : 'Load More'}
+                    {loadingMore ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                        <span>Loading more advisories…</span>
+                      </>
+                    ) : (
+                      <span>Load More Advisories</span>
+                    )}
                   </button>
                 </div>
               )}

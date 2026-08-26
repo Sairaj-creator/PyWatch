@@ -1,8 +1,8 @@
-/* Post-feed entrance: a quiet staggered rise, not an instant re-render. */
+/* Post-feed entrance: a quiet staggered rise with smooth opacity */
 @keyframes card-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -10,27 +10,32 @@
   }
 }
 .card-enter {
-  animation: card-enter 0.4s ease-out both;
+  animation: card-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* The signature moment: a radar-style sweep under the masthead while a scrape runs. */
+/* Radar-style smooth glowing sweep under the masthead while a scan runs */
 @keyframes scan-sweep {
   0% {
     transform: translateX(-100%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
   }
   100% {
-    transform: translateX(350%);
+    transform: translateX(400%);
+    opacity: 0.2;
   }
 }
 .scan-sweep {
-  animation: scan-sweep 1.15s ease-in-out infinite;
+  animation: scan-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* A brief settle-flash on the "last scanned" readout once a scrape completes. */
+/* A brief subtle settle-flash on the "last scanned" readout once a scrape completes */
 @keyframes timestamp-settle {
   0% {
-    background-color: var(--color-accent);
-    color: var(--color-paper);
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
   }
   100% {
     background-color: transparent;
@@ -38,6 +43,21 @@
   }
 }
 .timestamp-settle {
-  animation: timestamp-settle 900ms ease-out;
-  border-radius: 3px;
+  animation: timestamp-settle 1000ms ease-out;
+  border-radius: 4px;
+}
+
+/* Live pulse beacon for radar/status */
+@keyframes beacon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.beacon-pulse {
+  animation: beacon-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

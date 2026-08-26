@@ -1,42 +1,72 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* "Bulletin" palette — a printed security-advisory surface, not a SaaS dashboard.
-     Light values are the default; dark values are re-declared below (own contrast pass,
-     not an inversion). Status colors (security/release) are reserved for meaning only. */
-  --color-paper: #f5f2ea;
-  --color-surface: #fbf9f2;
-  --color-ink: #1b1810;
-  --color-ink-muted: #6b6355;
-  --color-rule: #dedad0;
-  --color-accent: #1f5273;
-  --color-security: #a3291f;
-  --color-release: #1f6b46;
+  /* Modern Professional White Tech Dashboard palette. */
+  --color-paper: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-muted: #64748b;
+  --color-rule: #e2e8f0;
+  --color-rule-light: #f1f5f9;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-subtle: #eff6ff;
+  --color-security: #dc2626;
+  --color-security-subtle: #fef2f2;
+  --color-release: #16a34a;
+  --color-release-subtle: #f0fdf4;
 
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #141210;
-    --color-surface: #1c1914;
-    --color-ink: #f3efe6;
-    --color-ink-muted: #a39b8a;
-    --color-rule: #332d24;
-    --color-accent: #6badd9;
-    --color-security: #e2685c;
-    --color-release: #4caf7d;
-  }
+:root {
+  --color-paper: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-muted: #64748b;
+  --color-rule: #e2e8f0;
+  --color-rule-light: #f1f5f9;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-subtle: #eff6ff;
+  --color-security: #dc2626;
+  --color-security-subtle: #fef2f2;
+  --color-release: #16a34a;
+  --color-release-subtle: #f0fdf4;
+}
+
+/* Optional dark theme triggered explicitly by class or data-theme */
+.dark, [data-theme="dark"] {
+  --color-paper: #0b0f17;
+  --color-surface: #131b2e;
+  --color-surface-subtle: #1e293b;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+  --color-rule: #1e293b;
+  --color-rule-light: #192237;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-subtle: rgba(59, 130, 246, 0.12);
+  --color-security: #ef4444;
+  --color-security-subtle: rgba(239, 68, 68, 0.15);
+  --color-release: #22c55e;
+  --color-release-subtle: rgba(34, 197, 94, 0.15);
 }
 
 @layer base {
+  * {
+    border-color: var(--color-rule);
+  }
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 

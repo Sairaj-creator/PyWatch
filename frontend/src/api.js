@@ -1,8 +1,11 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export async function fetchStats() {
   const res = await fetch(`${API_BASE}/api/stats`);
-  if (!res.ok) throw new Error('Failed to fetch stats');
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => '');
+    throw new Error(`Failed to fetch stats (${res.status}): ${errorText}`);
+  }
   return res.json();
 }
 
@@ -15,10 +18,14 @@ export async function fetchPosts(params = {}, signal) {
   if (params.limit) searchParams.set('limit', params.limit);
   if (params.offset !== undefined) searchParams.set('offset', params.offset);
 
-  const url = `${API_BASE}/api/posts?${searchParams.toString()}`;
+  const query = searchParams.toString();
+  const url = `${API_BASE}/api/posts${query ? `?${query}` : ''}`;
   
   const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error('Failed to fetch posts');
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => '');
+    throw new Error(`Failed to fetch posts (${res.status}): ${errorText}`);
+  }
   return res.json();
 }
 
@@ -28,7 +35,8 @@ export async function triggerScrape() {
     if (res.status === 429) {
       throw new Error('Scrape already triggered recently. Please wait a few minutes.');
     }
-    throw new Error('Failed to trigger scrape');
+    const errorText = await res.text().catch(() => '');
+    throw new Error(`Failed to trigger scrape (${res.status}): ${errorText}`);
   }
   return res.json();
 }
